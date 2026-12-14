@@ -134,3 +134,33 @@ footer {
     text-align: center;
     padding: 20px;
 }
+
+/* Duyarli ilan izgarasi */
+
+#ilanlar {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+}
+
+#ilanlar li {
+    background-color: var(--arka-plan);
+    border: 1px solid var(--kenarlik);
+    border-radius: 12px;
+    padding: 20px;
+    min-width: 0;
+}
+
+@media (min-width: 768px) {
+    #ilanlar {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1200px) {
+    #ilanlar {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
