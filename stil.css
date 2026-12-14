@@ -164,3 +164,36 @@ footer {
         grid-template-columns: repeat(3, 1fr);
     }
 }
+.kart {
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.kart:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 15px #00000012;
+}
+
+.kart h3 {
+    color: var(--koyu);
+    margin-top: 0;
+    font-size: 19px;
+}
+
+.kart p {
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.kart p:nth-of-type(2) {
+    color: var(--ana);
+    font-weight: bold;
+}
+
+#durum {
+    font-weight: bold;
+    color: var(--ana);
+}
+
+#durum[data-durum="hata"] {
+    color: #b91c1c;
+}
