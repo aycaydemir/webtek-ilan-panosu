@@ -197,3 +197,18 @@ footer {
 #durum[data-durum="hata"] {
     color: #b91c1c;
 }
+.filtreler {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+    padding: 18px;
+    background-color: var(--acik);
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+@media (min-width: 768px) {
+    .filtreler {
+        grid-template-columns: 1fr 2fr;
+    }
+}
