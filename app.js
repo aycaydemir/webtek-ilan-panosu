@@ -7,6 +7,14 @@ const $ = (secici) => document.querySelector(secici);
 const ALAN_ADI = { "on-yuz": "Ön yüz", "arka-uc": "Arka uç", veri: "Veri", sistem: "Sistem" };
 
 let ilanlar = [];
+let basvuracaklarim = JSON.parse(
+    localStorage.getItem("basvuracaklarim") || "[]"
+);
+
+function sayaciGuncelle() {
+    $("#liste-sayisi").textContent =
+        "Başvuracaklarım: " + basvuracaklarim.length;
+}
 
 // Dört durum tek yerden yönetilir: yukleniyor, bos, hata, veri.
 function durum(tur, mesaj) {
@@ -33,7 +41,20 @@ function kart(ilan) {
   const aciklama = document.createElement("p");
   aciklama.textContent = ilan.aciklama;
 
-  li.append(baslik, firma, bilgi, aciklama);
+
+const buton = document.createElement("button");
+buton.className = "basvur";
+buton.type = "button";
+buton.dataset.id = ilan.id;
+
+if (basvuracaklarim.includes(ilan.id)) {
+    buton.textContent = "Listemden çıkar";
+} else {
+    buton.textContent = "Listeme ekle";
+}
+
+li.append(baslik, firma, bilgi, aciklama, buton);
+
   return li;
 }
 
@@ -80,6 +101,32 @@ function filtrele() {
 
 $("#alan").addEventListener("change", filtrele);
 $("#arama").addEventListener("input", filtrele);
+
+$("#ilanlar").addEventListener("click", function (event) {
+    const buton = event.target.closest(".basvur");
+
+    if (!buton) return;
+
+    const id = Number(buton.dataset.id);
+
+    if (basvuracaklarim.includes(id)) {
+        basvuracaklarim = basvuracaklarim.filter(
+            ilanId => ilanId !== id
+        );
+    } else {
+        basvuracaklarim.push(id);
+    }
+
+    localStorage.setItem(
+        "basvuracaklarim",
+        JSON.stringify(basvuracaklarim)
+    );
+
+    sayaciGuncelle();
+    filtrele();
+});
+
+sayaciGuncelle();
 
 baslat();
 

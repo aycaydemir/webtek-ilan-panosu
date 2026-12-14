@@ -212,3 +212,39 @@ footer {
         grid-template-columns: 1fr 2fr;
     }
 }
+
+.ilan-baslik {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.ilan-baslik h2 {
+    margin: 0;
+    border: none;
+    padding: 0;
+}
+
+#liste-sayisi {
+    background-color: var(--acik);
+    color: var(--koyu);
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.kart {
+    display: flex;
+    flex-direction: column;
+}
+
+.basvur {
+    width: 100%;
+    margin-top: auto;
+    padding: 10px;
+    font-size: 14px;
+}
